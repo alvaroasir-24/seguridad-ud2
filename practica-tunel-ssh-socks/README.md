@@ -83,3 +83,17 @@ Accedemos en Firefox a `http://localhost:8080` y comprobamos que responde el ser
 Verificamos con `curl http://localhost` directamente en la instancia AWS que devuelve la misma página:
 
 ![curl localhost en instancia](./capturas_ampliacion/03_curl_localhost_instancia.png)
+
+## 2. Exposición del Túnel a la Red Local (`0.0.0.0:8080`)
+
+Lanzamos el túnel escuchando en todas las interfaces (`0.0.0.0:8080`) para permitir el acceso desde otros equipos de la red local:
+
+```bash
+ssh -i "alvaromartin.pem" -v -N -L 0.0.0.0:8080:localhost:80 admin@54.221.35.84
+```
+
+![Túnel local en 0.0.0.0:8080](./capturas_ampliacion/04_tunel_local_0000_8080.png)
+
+Comprobamos el cortafuegos local (`ufw`) y abrimos el puerto `8080/tcp` para permitir las conexiones entrantes desde la LAN:
+
+![Abrir puerto 8080 en UFW](./capturas_ampliacion/05_ufw_allow_8080.png)
