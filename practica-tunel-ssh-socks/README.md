@@ -2,9 +2,12 @@
 
 **Módulo:** Seguridad y Alta Disponibilidad (2º ASIR — UD2)  
 **Alumno:** Álvaro Martín  
-**Documentación en PDF:** [Practica_Tunel_SSH_SOCKS_Alvaro_Martin.pdf](./Practica_Tunel_SSH_SOCKS_Alvaro_Martin.pdf)
+**PDF Parte 1 (SOCKS Proxy):** [Practica_Tunel_SSH_SOCKS_Alvaro_Martin.pdf](./Practica_Tunel_SSH_SOCKS_Alvaro_Martin.pdf)  
+**PDF Parte 2 (Ampliación):** [Practica_Tunel_SSH_Ampliacion_Alvaro_Martin.pdf](./Practica_Tunel_SSH_Ampliacion_Alvaro_Martin.pdf)
 
 ---
+
+# Parte 1 — Túnel SSH Dinámico con SOCKS Proxy (`-D`)
 
 ## 1. Preparación del Servidor SSH (AWS Debian)
 
@@ -58,3 +61,25 @@ Verificamos lo mismo desde la terminal usando `curl --socks5 127.0.0.1:9999 http
 - **Seguridad en redes públicas:** Sí, todo el tráfico entre cliente y servidor SSH va cifrado, evitando interceptación en redes Wi-Fi abiertas.
 - **Tráfico UDP:** SSH solo encapsula TCP; el tráfico UDP no pasa por el túnel salvo que se use un encapsulador adicional.
 - **Diferencia frente a una VPN:** El túnel SSH actúa a nivel de aplicación (requiere configurar cada programa o `proxychains`), mientras que una VPN enruta todo el tráfico del sistema a nivel de red.
+
+---
+
+# Parte 2 — Ampliación: Túneles SSH (`-L`, `-R` y `-D`)
+
+## 1. Reenvío Local (`-L`): Acceso al Servicio Web Interno
+
+Lanzamos el túnel local desde el cliente hacia el puerto `80` de la instancia AWS:
+
+```bash
+ssh -i "alvaromartin.pem" -N -L 8080:localhost:80 admin@ec2-54-221-35-84.compute-1.amazonaws.com
+```
+
+![Túnel local -L 8080](./capturas_ampliacion/01_tunel_local_L_8080.png)
+
+Accedemos en Firefox a `http://localhost:8080` y comprobamos que responde el servidor web interno de la instancia:
+
+![Navegador localhost:8080](./capturas_ampliacion/02_navegador_localhost_8080.png)
+
+Verificamos con `curl http://localhost` directamente en la instancia AWS que devuelve la misma página:
+
+![curl localhost en instancia](./capturas_ampliacion/03_curl_localhost_instancia.png)
