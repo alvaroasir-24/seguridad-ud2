@@ -26,6 +26,10 @@ ssh -i "alvaromartin.pem" -NfD 9999 admin@ec2-54-221-35-84.compute-1.amazonaws.c
 
 ![Creación del túnel SSH](./capturas/03_crear_tunel_ssh.png)
 
+También probamos el modo *verbose* (`-vND 9999`) para ver el detalle de la negociación SSH y el cifrado:
+
+![Túnel SSH en modo verbose](./capturas/03b_tunel_ssh_verbose.png)
+
 ## 3. Verificación y Cierre del Túnel
 
 Comprobamos con `ss -tlnp | grep 9999` que el puerto local `127.0.0.1:9999` está escuchando (y cerramos el proceso al finalizar con `pkill -f "9999"`):
