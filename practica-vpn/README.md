@@ -47,3 +47,7 @@ Verificamos conectividad IP (`ping 8.8.8.8`) y resolución DNS (`ping google.es`
 Comprobamos que nuestra IP pública ha cambiado a la del servidor VPN (`5.196.64.200`):
 
 ![IP pública con VPN](./capturas/06_ip_publica_vpn.png)
+
+Comprobamos conectividad y escaneo de puertos (`ping` y `nmap -sV`) hacia otro equipo conectado dentro de la misma red VPN (`10.102.64.22`):
+
+![Ping y nmap a cliente VPN 10.102.64.22](./capturas/07_ping_y_nmap_cliente_vpn.png)
