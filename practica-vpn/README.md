@@ -16,12 +16,12 @@ Configuramos el perfil VPN en el gestor de red con la pasarela `144.217.253.149:
 
 ![Configuración VPN en GUI](./capturas/02_configuracion_vpn_gui.png)
 
-Activamos la conexión VPN `vpnbook-ca149-tcp80`:
+Perfiles OpenVPN importados en el gestor de red (`tcp80` y `udp25000`):
 
-![VPN conectada en GUI](./capturas/01_vpn_conectada_gui.png)
+![Perfiles VPN en GUI](./capturas/01_perfiles_vpn_gui.png)
 
-## 2. Pruebas de Conectividad
+## 2. Verificación de Interfaz TUN y Conectividad
 
-Comprobamos la conectividad ICMP hacia `8.8.8.8` con `ping -c 4 8.8.8.8`:
+Comprobamos la interfaz virtual `tun3` (`10.102.65.182 peer 10.102.65.181/32`) y la conectividad con `ping 8.8.8.8`:
 
-![Ping a 8.8.8.8](./capturas/04_ping_8888.png)
+![Interfaz tun3 y ping a 8.8.8.8](./capturas/04_tun3_y_ping_8888.png)
