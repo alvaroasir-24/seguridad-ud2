@@ -25,3 +25,11 @@ Perfiles OpenVPN importados en el gestor de red (`tcp80` y `udp25000`):
 Comprobamos la interfaz virtual `tun3` (`10.102.65.182 peer 10.102.65.181/32`) y la conectividad con `ping 8.8.8.8`:
 
 ![Interfaz tun3 y ping a 8.8.8.8](./capturas/04_tun3_y_ping_8888.png)
+
+Verificamos la conectividad IP (`ping 8.8.8.8`) y la resolución DNS (`ping google.es`) con la VPN activa:
+
+![Ping 8.8.8.8 y google.es con VPN](./capturas/05_ping_8888_y_google_vpn.png)
+
+Comprobamos que nuestra IP pública ha cambiado a la del servidor VPN (`5.196.64.200`):
+
+![IP pública con VPN](./capturas/06_ip_publica_vpn.png)
