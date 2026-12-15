@@ -7,33 +7,22 @@
 
 ## 1. Antes de la VPN (Cliente)
 
-- Interfaces de red y rutas originales del cliente (`ip a`, `ip r`)
-- IP pública original del cliente antes de conectar (`curl ifconfig.me` / navegador)
+Comprobamos las interfaces de red y la tabla de rutas originales del cliente (`ip a && ip r`) sin ningún túnel activo:
 
-*(Capturas pendientes en `capturas/`)*
+![Interfaces y rutas antes de la VPN](./capturas/01_antes_vpn_ip_rutas.png)
+
+Verificamos nuestra IP pública original antes de conectar (`80.31.44.195`):
+
+![IP pública antes de la VPN](./capturas/02_antes_vpn_ip_publica.png)
 
 ---
 
 ## 2. Despliegue del Servidor OpenVPN en AWS
 
-1. **Firewall Cloud (AWS Security Group):** Reglas de entrada (TCP 22, UDP 1194, TCP 80 temporal).
-2. **Instalación de paquetes:** `openvpn`, `easy-rsa`, `certbot`, `iptables-persistent`.
-3. **PKI privada (Easy-RSA):** `init-pki`, `build-ca`, `gen-dh`.
-4. **Certificado del servidor (Let's Encrypt):** `certbot certonly --standalone -d <dominio>` y enlaces simbólicos.
-5. **Configuración (`/etc/openvpn/server/server.conf`):** Subred `10.8.0.0/24`, `redirect-gateway`, DNS y cifrado.
-6. **IP Forwarding, `iptables` y NAT:** `net.ipv4.ip_forward=1` y `MASQUERADE`.
-7. **Servicio y automatización:** `openvpn-server@server` activo + `crontab` de renovación.
-8. **Generación de cliente (`gen_client.sh`):** Creación y transferencia del `.ovpn`.
-
-*(Capturas pendientes en `capturas/`)*
+*(En construcción: se irán añadiendo las capturas del despliegue en AWS en `capturas/`)*
 
 ---
 
 ## 3. Con VPN (Comprobaciones)
 
-- Conexión del cliente con el `.ovpn` generado (`Initialization Sequence Completed`)
-- Interfaz `tun` y tabla de rutas en el cliente (`ip a`, `ip r`)
-- Verificación de IP pública (cambia a la IP de la instancia AWS)
-- Conectividad y resolución DNS (`ping 8.8.8.8`, `ping google.es`) y estado en el servidor (`openvpn-status.log`)
-
-*(Capturas pendientes en `capturas/`)*
+*(Pendiente)*
