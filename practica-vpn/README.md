@@ -6,27 +6,41 @@
 
 ---
 
-## 1. Configuración y Conexión a OpenVPN
+## 1. Antes de la VPN
 
-Revisamos las directivas del archivo `vpnbook-ca149-tcp80.ovpn` (`client`, `dev tun3`, `proto tcp`, `remote 144.217.253.149 80`, `redirect-gateway`, etc.):
+Comprobamos las interfaces de red (`ip a`) y la tabla de rutas (`ip r`) sin ninguna interfaz `tun` activa, saliendo por `eno1` (`172.26.0.1`):
+
+![Interfaces y rutas antes de la VPN](./capturas/00a_antes_vpn_ip_rutas.png)
+
+Verificamos nuestra IP pública original (`80.31.44.195`):
+
+![IP pública antes de la VPN](./capturas/00b_antes_vpn_ip_publica.png)
+
+---
+
+## 2. Configuración de OpenVPN
+
+Revisamos las directivas del archivo `.ovpn` (`client`, `dev tun3`, `proto tcp`, `remote`, `redirect-gateway`, etc.):
 
 ![Contenido del archivo .ovpn](./capturas/03_archivo_ovpn.png)
 
-Configuramos el perfil VPN en el gestor de red con la pasarela `144.217.253.149:80`, usuario `vpnbook` y su certificado CA:
+Configuramos el perfil VPN en el gestor de red con la pasarela, usuario `vpnbook` y su certificado CA:
 
 ![Configuración VPN en GUI](./capturas/02_configuracion_vpn_gui.png)
 
-Perfiles OpenVPN importados en el gestor de red (`tcp80` y `udp25000`):
+Perfiles OpenVPN importados en el gestor de red:
 
 ![Perfiles VPN en GUI](./capturas/01_perfiles_vpn_gui.png)
 
-## 2. Verificación de Interfaz TUN y Conectividad
+---
 
-Comprobamos la interfaz virtual `tun3` (`10.102.65.182 peer 10.102.65.181/32`) y la conectividad con `ping 8.8.8.8`:
+## 3. Con VPN
+
+Con la VPN activa comprobamos la interfaz virtual `tun3` (`10.102.65.182 peer 10.102.65.181/32`) y las pruebas de `ping`:
 
 ![Interfaz tun3 y ping a 8.8.8.8](./capturas/04_tun3_y_ping_8888.png)
 
-Verificamos la conectividad IP (`ping 8.8.8.8`) y la resolución DNS (`ping google.es`) con la VPN activa:
+Verificamos conectividad IP (`ping 8.8.8.8`) y resolución DNS (`ping google.es`) a través del túnel VPN:
 
 ![Ping 8.8.8.8 y google.es con VPN](./capturas/05_ping_8888_y_google_vpn.png)
 
