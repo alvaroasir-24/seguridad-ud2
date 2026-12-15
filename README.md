@@ -5,5 +5,5 @@ Repositorio de prácticas de la **UD2** de Seguridad (2º ASIR).
 ## Prácticas
 1. [Práctica: Túnel SSH Dinámico con SOCKS Proxy](./practica-tunel-ssh-socks/)
 2. [Práctica: Configuración y Análisis de OpenVPN](./practica-vpn/)
-3. *(Pendiente)*
+3. [Práctica: Servidor OpenVPN en Debian 13 (AWS EC2)](./practica-openvpn-aws/)
 4. *(Pendiente)*
