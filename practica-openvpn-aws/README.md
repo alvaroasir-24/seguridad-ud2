@@ -19,7 +19,10 @@ Verificamos nuestra IP pública original antes de conectar (`80.31.44.195`):
 
 ## 2. Despliegue del Servidor OpenVPN en AWS
 
-*(En construcción: se irán añadiendo las capturas del despliegue en AWS en `capturas/`)*
+### 2.1. Firewall Cloud (AWS Security Group)
+Configuramos las reglas de entrada necesarias en el Security Group (SSH 22, HTTP 80 temporal para Let's Encrypt y OpenVPN 1194):
+
+![Reglas de entrada Security Group AWS](./capturas/03_aws_security_group.png)
 
 ---
 
