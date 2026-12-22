@@ -20,9 +20,31 @@ Verificamos nuestra IP pública original antes de conectar (`80.31.44.195`):
 ## 2. Despliegue del Servidor OpenVPN en AWS
 
 ### 2.1. Firewall Cloud (AWS Security Group)
-Configuramos las reglas de entrada necesarias en el Security Group (SSH 22, HTTP 80 temporal para Let's Encrypt y OpenVPN 1194):
+Configuramos las reglas de entrada necesarias en el Security Group (**UDP 1194** para OpenVPN, **TCP 80** temporal para Let's Encrypt y **TCP 22** para SSH):
 
 ![Reglas de entrada Security Group AWS](./capturas/03_aws_security_group.png)
+
+### 2.2. Instalación de Paquetes
+Instalamos `openvpn`, `easy-rsa`, `certbot` e `iptables-persistent`, y verificamos la versión de OpenVPN (`2.6.14`):
+
+![Versión de OpenVPN instalada](./capturas/04_openvpn_version.png)
+
+### 2.3. PKI Privada (Easy-RSA)
+Inicializamos la PKI en `/etc/openvpn/server/easy-rsa/`:
+
+![Inicialización PKI Easy-RSA](./capturas/05a_easyrsa_init_pki.png)
+
+Creamos la Autoridad Certificadora raíz (`CN=alvarango`) e iniciamos la generación de parámetros Diffie-Hellman:
+
+![Creación de CA con Easy-RSA](./capturas/05b_easyrsa_build_ca.png)
+
+Finalizamos los parámetros Diffie-Hellman de 2048 bits:
+
+![Parámetros DH generados](./capturas/05c_easyrsa_gen_dh.png)
+
+Copiamos `ca.crt` y `dh.pem` a `/etc/openvpn/server/`:
+
+![Archivos ca.crt y dh.pem en /etc/openvpn/server/](./capturas/05d_server_dir_ca_dh.png)
 
 ---
 
