@@ -41,3 +41,15 @@ Configuramos `hostapd.conf` (`ASIR-ALVAROM`), `dnsmasq.conf` (`10.10.0.10–100`
 Verificamos la comunicación RADIUS entre el AP (`PC214`) y FreeRADIUS en AWS (`34.219.247.123:1812`) con el *shared secret* `radius-secret-123`:
 
 ![radtest remoto hacia AWS](./capturas/06_radtest_remoto_aws.png)
+
+---
+
+## 4. Conexión de Cliente WiFi (`ASIR-ALVAROM`)
+
+El dispositivo móvil se autentica mediante 802.1X en **`ASIR-ALVAROM`** y recibe IP por DHCP (`10.10.0.50`, puerta de enlace `10.10.0.1`):
+
+![Cliente móvil conectado a ASIR-ALVAROM con IP DHCP](./capturas/07_cliente_movil_ip_dhcp.jpg)
+
+Comprobamos salida a Internet a través del NAT del AP (`PC214`), mostrando la IP pública del instituto (`80.31.44.195`):
+
+![Cliente móvil navegando por NAT](./capturas/08_cliente_movil_navegacion_nat.png)
