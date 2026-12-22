@@ -65,6 +65,15 @@ Habilitamos IP Forwarding y añadimos las reglas de `INPUT`, `FORWARD` y `MASQUE
 
 ![Reglas iptables y NAT](./capturas/08_iptables_nat.png)
 
+### 2.7. Servicio OpenVPN y Automatización (`crontab`)
+Habilitamos e iniciamos `openvpn-server@server` (`active (running)` / `Initialization Sequence Completed`):
+
+![Servicio OpenVPN activo](./capturas/09a_servicio_openvpn_activo.png)
+
+Configuramos la renovación automática del certificado Let's Encrypt en `crontab`:
+
+![Crontab de renovación Certbot](./capturas/09b_crontab_certbot.png)
+
 ---
 
 ## 3. Con VPN (Comprobaciones)
