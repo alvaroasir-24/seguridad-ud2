@@ -3,7 +3,8 @@
 **Módulo:** Seguridad y Alta Disponibilidad (2º ASIR — UD2)  
 **Alumno:** Álvaro Martín  
 **SSID:** `ASIR-ALVAROM`  
-**Servidor FreeRADIUS:** Instancia AWS Debian 13 (`34.219.247.123` / `amr123.ddns.net`)
+**Servidor FreeRADIUS:** Instancia AWS Debian 13 (`34.219.247.123` / `amr123.ddns.net`)  
+**Documentación en PDF:** [Practica_8021X_FreeRADIUS_Alvaro_Martin.pdf](./Practica_8021X_FreeRADIUS_Alvaro_Martin.pdf)
 
 ---
 
@@ -25,10 +26,18 @@ Probamos el servidor en local con `radtest alumno1 asir2024 localhost 0 testing1
 
 ## 2. Configuración del Access Point (`hostapd` + `dnsmasq` en `PC214`)
 
-*(Capturas pendientes en `capturas/`)*
+Liberamos `wlp1s0` de NetworkManager e instalamos `hostapd`, `dnsmasq`, `iptables-persistent` y `freeradius-utils`:
+
+![Liberar wlp1s0 e instalar paquetes](./capturas/04_unmanaged_wifi_e_instalacion.png)
+
+Configuramos `hostapd.conf` (`ASIR-ALVAROM`), `dnsmasq.conf` (`10.10.0.10–100`), NAT en `eno1` y verificamos `iw dev wlp1s0 info` (`type AP`):
+
+![Punto de acceso ASIR-ALVAROM activo](./capturas/05_ap_hostapd_ASIR_ALVAROM.png)
 
 ---
 
-## 3. Pruebas Remotas, Cliente WiFi y Logs
+## 3. Prueba Remota (`radtest` desde `PC214` hacia AWS)
 
-*(Pendiente)*
+Verificamos la comunicación RADIUS entre el AP (`PC214`) y FreeRADIUS en AWS (`34.219.247.123:1812`) con el *shared secret* `radius-secret-123`:
+
+![radtest remoto hacia AWS](./capturas/06_radtest_remoto_aws.png)
