@@ -55,6 +55,16 @@ Creamos los enlaces simbólicos `server-le.crt` y `server-le.key` en `/etc/openv
 
 ![Enlaces simbólicos server-le](./capturas/06b_symlinks_server_le.png)
 
+### 2.5. Configuración del Servidor (`server.conf`)
+Creamos `/etc/openvpn/server/server.conf` con la subred `10.8.0.0/24`, protocolo UDP `1194`, `redirect-gateway`, DNS `8.8.8.8` y los certificados configurados:
+
+![Contenido de server.conf](./capturas/07_server_conf.png)
+
+### 2.6. Firewall Interno (`iptables`) y NAT
+Habilitamos IP Forwarding y añadimos las reglas de `INPUT`, `FORWARD` y `MASQUERADE` en `ens5`:
+
+![Reglas iptables y NAT](./capturas/08_iptables_nat.png)
+
 ---
 
 ## 3. Con VPN (Comprobaciones)
