@@ -2,6 +2,8 @@
 
 **Módulo:** Seguridad y Alta Disponibilidad (2º ASIR — UD2)  
 **Alumno:** Álvaro Martín  
+**Dominio:** `amr123.ddns.net` (`34.219.247.123`)  
+**Documentación en PDF:** [Practica_OpenVPN_AWS_Alvaro_Martin.pdf](./Practica_OpenVPN_AWS_Alvaro_Martin.pdf)
 
 ---
 
@@ -74,8 +76,23 @@ Configuramos la renovación automática del certificado Let's Encrypt en `cronta
 
 ![Crontab de renovación Certbot](./capturas/09b_crontab_certbot.png)
 
+### 2.8. Generación y Transferencia del Cliente (`.ovpn`)
+Descargamos el perfil generado (`cliente_portatil.ovpn`) mediante `scp`:
+
+![Descarga del archivo cliente_portatil.ovpn con scp](./capturas/10_scp_cliente_ovpn.png)
+
 ---
 
 ## 3. Con VPN (Comprobaciones)
 
-*(Pendiente)*
+Lanzamos la conexión OpenVPN desde el cliente con `sudo openvpn --config cliente_portatil.ovpn`:
+
+![Conexión del cliente OpenVPN](./capturas/11_conexion_cliente_openvpn.png)
+
+Verificamos la interfaz `tun0` (`10.8.0.2/24`), las rutas `0.0.0.0/1` y `128.0.0.0/1` vía `10.8.0.1`, la nueva IP pública (`34.219.247.123`, IP de AWS) y los pings a `8.8.8.8` y `google.es`:
+
+![Interfaz tun0, rutas, IP pública AWS y pings](./capturas/12_tun0_rutas_ip_pings.png)
+
+Comprobamos en el servidor AWS (`/var/log/openvpn/openvpn-status.log`) que el cliente figura conectado con `10.8.0.2` y cifrado `AES-256-GCM`:
+
+![Log de estado en el servidor OpenVPN](./capturas/13_openvpn_status_log.png)
