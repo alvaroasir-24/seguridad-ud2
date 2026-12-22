@@ -46,6 +46,15 @@ Copiamos `ca.crt` y `dh.pem` a `/etc/openvpn/server/`:
 
 ![Archivos ca.crt y dh.pem en /etc/openvpn/server/](./capturas/05d_server_dir_ca_dh.png)
 
+### 2.4. Certificado del Servidor (Let's Encrypt)
+Obtenemos el certificado TLS para el dominio `amr123.ddns.net` mediante `certbot certonly --standalone`:
+
+![Certificado Let's Encrypt obtenido](./capturas/06a_certbot_amr123.png)
+
+Creamos los enlaces simbólicos `server-le.crt` y `server-le.key` en `/etc/openvpn/server/`:
+
+![Enlaces simbólicos server-le](./capturas/06b_symlinks_server_le.png)
+
 ---
 
 ## 3. Con VPN (Comprobaciones)
